@@ -16,3 +16,4 @@ CombatGym/Content/CombatGym/Characters/
 
 # Internal: pitch, design rationale, deck. Kept locally, not shared.
 docs/
+.DS_Store
