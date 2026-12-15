@@ -32,18 +32,15 @@ rotation twice to confirm it's actually turning.
 
 Open `CombatGym/Source/CombatGym/TargetDummy.h` and `.cpp`. The class shell
 is already there — `UCLASS`, `GENERATED_BODY`, the `.generated.h` include.
-That's ceremony, and you don't need to practise it.
+
+There are instructions in the comments to help guide you through it. 
 
 What's left are three `TODO`s:
 
-1. A **cylinder body** as the root — `/Engine/BasicShapes/Cylinder`
-2. A **sphere head** *attached to the body*, sitting on top of it
-3. **Slow rotation** around Z while the game runs, so you're shooting at
+1. Add a **cylinder body** as the root — `/Engine/BasicShapes/Cylinder`
+2. Add a **sphere head** *attached to the body*, sitting on top of it
+3. Code up **Slow rotation** around Z while the game runs, so you're shooting at
    something that isn't standing still
-
-Don't read ahead. You know C++ and you know what a game loop is — the
-unfamiliar parts are how components hang together and where Unreal lets you
-put things.
 
 **Ask your llm** to explain concepts, find the right API, or decode a
 compiler error. **Don't ask it to write the class.** See
