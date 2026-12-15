@@ -13,7 +13,7 @@
 ATargetDummy::ATargetDummy()
 {
 	// This constructor runs in two different situations. Once at editor
-	// startup, on the Class Default Object - the single template instance
+	// startup, on the Class Default Object (CDO) - the single template instance
 	// Unreal keeps for every UCLASS. And again for each actual dummy, which
 	// is copied from that template.
 	//
@@ -30,15 +30,9 @@ ATargetDummy::ATargetDummy()
 
 	// TODO (Chapter 1): build the component tree.
 	//
-	// An AActor is mostly an empty container. Geometry and behaviour come
-	// from components attached to it.
-	//
 	// CreateDefaultSubobject<T>(TEXT("Name")) makes a component that's part
-	// of this class's template. Constructor only - it's defining the CDO's
+	// of this class's template. Valid in the Constructor only, it's defining the CDO's
 	// component layout, which instances get copied from.
-	//
-	// TEXT() wraps a literal as TCHAR. Unreal strings are wide, so a bare
-	// "Body" is the wrong type.
 	//
 	// You want:
 	//   - a Body (cylinder), made the root with SetRootComponent
@@ -58,15 +52,9 @@ ATargetDummy::ATargetDummy()
 	//         TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
 	//     if (Mesh.Succeeded()) { Body->SetStaticMesh(Mesh.Object); }
 	//
-	// 'static' so the lookup happens once rather than on every construction.
-	// Always check Succeeded() - a typo'd path fails at runtime, not compile
-	// time.
+	// Always check Succeeded(), a typo'd path fails at runtime
 	//
 	// You'll also want /Engine/BasicShapes/Sphere.Sphere for the head.
-	//
-	// Fair warning: hardcoding asset paths in C++ is what tutorials do and
-	// what shipping projects avoid. The end of Chapter 1 replaces this with
-	// the pattern real projects use.
 }
 
 void ATargetDummy::Tick(float DeltaSeconds)
